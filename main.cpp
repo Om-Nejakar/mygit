@@ -4,6 +4,8 @@ using namespace std;
 
 void init_repository();
 void add(const string& file_name);
+void commit(const string& message);
+void view_commit_history();
 
 int main(int argc, char* argv[]) {
     cout << argc << endl;
@@ -20,13 +22,32 @@ int main(int argc, char* argv[]) {
 
     if(command == "init") {
         init_repository();
+
     } else if(command == "add") {
         if(argc < 3) {
             cout << "Usage: my_vcs add <file>\n";
             return 1;
         }
         add(argv[2]);
-    } else {
+
+    } else if(command == "commit") {
+        if(argc < 4 || string(argv[2]) != "-m") {
+            cout << "Usage: my_vcs commit -m <message>\n";
+            return 1;
+        }
+
+        // join all args after -m into one string
+        string commit_message;
+        for(int i = 3; i < argc; i++) {
+            if(i > 3) commit_message += " ";
+            commit_message += argv[i];
+        }
+
+        commit(commit_message);
+    } else if(command == "log") {
+        view_commit_history();
+    }
+    else {
         cerr << "Unknown command: " << command << "\n";
         return 1;
     }
