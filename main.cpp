@@ -8,10 +8,10 @@ void commit(const string& message);
 void view_commit_history();
 
 int main(int argc, char* argv[]) {
-    cout << argc << endl;
-    for(int i = 0; i < argc; ++i) {
-        cout << "argv[" << i << "] = " << argv[i] << endl;
-    }
+    // cout << argc << endl;
+    // for(int i = 0; i < argc; ++i) {
+    //     cout << "argv[" << i << "] = " << argv[i] << endl;
+    // }
 
     if(argc < 2) {
         cout << "Usage: my_vcs <command> [<args>]\n";
@@ -22,6 +22,7 @@ int main(int argc, char* argv[]) {
 
     if(command == "init") {
         init_repository();
+        cout << "the init has been run successfully creating a readme file" << endl;
 
     } else if(command == "add") {
         if(argc < 3) {
