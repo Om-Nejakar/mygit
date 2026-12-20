@@ -1,9 +1,9 @@
-#include "hashing_fnx.h"
 #include <string>
 #include <fstream>
 #include <ctime>  //for timestamp
 #include <sstream> //for stringstream 
 #include "utils/find_repo_root.h"
+#include "utils/hashing_fnx.h"
 using namespace std;
 using namespace std::filesystem;
 
@@ -17,7 +17,7 @@ void commit(const string& message) {
 
     //to get the prev commit for the parent to keep the track and history 
     string prev_commit_id;
-    path branch_main_path = repo_path / ".vs_store" / "branches " /  current_branch;
+    path branch_main_path = repo_path / ".vs_store" / "branches" /  current_branch;
     ifstream branch_file(branch_main_path);
     if (branch_file.is_open()) {
         getline(branch_file, prev_commit_id);
@@ -29,11 +29,13 @@ void commit(const string& message) {
     }
 
     
-    path staged_dir = repo_path / ".vs_store/staged";
+    path staged_dir = repo_path / ".vs_store" / "staged";
     string tree_list = ""; //for tracking each commit file
     create_directories(repo_path / ".vs_store/objects"); //anyhow it will be created in init process automatically 
     
-    
+    // this we iterate through the files and folder present in the stag area
+    // for backend/testing first it check backend (not reg file) skip
+    // next time backend/testing ok read the file
     for(auto& entry : recursive_directory_iterator(staged_dir)) {
         if(is_regular_file(entry.path())) {
             ifstream src_file(entry.path());
@@ -71,7 +73,7 @@ void commit(const string& message) {
  
     
     cout << "Committing changes with message: " << message << endl;
-    path commit_file = ".vs_store/objects";
+    path commit_file = repo_path / ".vs_store" / "objects";
     ofstream file(commit_file / commit_id);
 
     // write the commit message and timestamp to the commit.txt file
