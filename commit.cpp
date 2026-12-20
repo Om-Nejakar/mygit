@@ -1,14 +1,12 @@
-#include <iostream>
-#include <string>
-#include <filesystem>
 #include <fstream>
 #include <ctime>  //for timestamp
-using namespace std;
-using namespace std::filesystem;
+#include "utils/find_repo_root.h"
+
 
 void commit(const string& message) {
     cout << "Committing changes with message: " << message << endl;
-    path commit_file = ".vs_store";
+    path repo_path = find_repo_root();
+    path commit_file = repo_path / ".vs_store";
     ofstream file(commit_file / "commit.txt", ios::app); //open the file for append
 
     //for getting the current timestamp

@@ -1,7 +1,7 @@
 #include <iostream>
 #include <fstream>
-#include <filesystem>
-using namespace std;
+#include "utils/find_main_folder.h"
+// using namespace std;
 
 /* 
 Without namespaces, if two libraries define a function or variable 
@@ -9,23 +9,10 @@ with the same name, the compiler/linker won’t know which one to use —
 this is called a naming collision.
 */
 
-using namespace std::filesystem;
+// using namespace std::filesystem;
 
-path find_main_folder(string main_folder) {
-    path curr_path = current_path();
-    while(true) {
-        if(curr_path.filename() == main_folder) {
-            return curr_path;
-        }
-        
-        cout << curr_path.root_path() << endl;
-        if(curr_path == curr_path.root_path()) {
-            return "";
-        }
-
-        curr_path = curr_path.parent_path();
-    }
-}
+//present in the utils folder for reusability 
+// path find_main_folder(string main_folder);
 
 void init_repository() {
     //same as .git in real
