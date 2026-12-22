@@ -12,9 +12,9 @@ void add(const string& file_name) {
     }
     path abs_file = absolute(file_name);
 
-    cout << "Repo root: " << repo_root << endl;
-    cout << "File path: " << abs_file << endl;
-    cout << "Relative : " << relative(abs_file, repo_root) << endl;
+    // cout << "Repo root: " << repo_root << endl;
+    // cout << "File path: " << abs_file << endl;
+    // cout << "Relative : " << relative(abs_file, repo_root) << endl;
 
     ifstream src_file(file_name);
 
@@ -46,7 +46,7 @@ void add(const string& file_name) {
     
     if(target_path.has_parent_path()) {
         create_directories(target_path.parent_path()); //create parent directories if they don't exist
-        cout << "target parent path " << target_path.parent_path() << endl;
+        // cout << "target parent path " << target_path.parent_path() << endl;
     }
 
     ofstream dest_file(target_path);

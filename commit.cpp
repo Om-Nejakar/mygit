@@ -2,6 +2,7 @@
 #include <fstream>
 #include <ctime>  //for timestamp
 #include <sstream> //for stringstream 
+#include <iomanip>
 #include "utils/find_repo_root.h"
 #include "utils/hashing_fnx.h"
 using namespace std;
@@ -74,12 +75,18 @@ void commit(const string& message) {
     
     cout << "Committing changes with message: " << message << endl;
     path commit_file = repo_path / ".vs_store" / "objects";
+    path commit_text_file = repo_path / ".vs_store" / "commit.txt";
     ofstream file(commit_file / commit_id);
+
 
     // write the commit message and timestamp to the commit.txt file
     file << "Parent: " << prev_commit_id << "\n";
     file << "Tree: " << tree_hash << "\n";
     file << "Message: " << message << "\n";
     file << "Timestamp: " << asctime(&datetime);
+    file.close();
+
+    file.open(commit_text_file, ios::app);
+    file << message << " " << timestamp << " " << put_time(&datetime, "%Y-%m-%d %H:%M:%S") << "\n";
     file.close();
 }

@@ -6,6 +6,7 @@ void init_repository();
 void add(const string& file_name);
 void commit(const string& message);
 void view_commit_history();
+void status();
 
 int main(int argc, char* argv[]) {
     // cout << argc << endl;
@@ -47,6 +48,8 @@ int main(int argc, char* argv[]) {
         commit(commit_message);
     } else if(command == "log") {
         view_commit_history();
+    } else if(command == "status") {
+        status();
     }
     else {
         cerr << "Unknown command: " << command << "\n";
